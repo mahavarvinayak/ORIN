@@ -1,0 +1,50 @@
+/* Motion for the welcome scene only: tokens and keyframes, no layout. */
+
+.qf-scene {
+  --qf-drift-far-duration: 52s;
+  --qf-drift-near-duration: 38s;
+  --qf-point-duration: 9s;
+}
+
+@keyframes qf-drift-far {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-2.2%, 1.4%, 0); }
+}
+
+@keyframes qf-drift-near {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(1.6%, -1.1%, 0); }
+}
+
+@keyframes qf-point-breathe {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.qf-drift {
+  animation: qf-drift-far var(--qf-drift-far-duration) ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.qf-drift-near {
+  animation-name: qf-drift-near;
+  animation-duration: var(--qf-drift-near-duration);
+}
+
+.qf-point {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: qf-point-breathe var(--qf-point-duration) ease-in-out infinite;
+}
+
+.qf-scene[data-motion="reduced"] .qf-drift,
+.qf-scene[data-motion="reduced"] .qf-point {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qf-drift,
+  .qf-point {
+    animation: none;
+  }
+}
